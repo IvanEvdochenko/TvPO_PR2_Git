@@ -25,3 +25,9 @@ from machine_learning_lib.regression import linear_regression_fit
 slope, intercept = linear_regression_fit([1, 2, 3], [2, 4, 6])
 print(slope, intercept)  # 2.0 0.0
 ```
+
+## Ветка develop
+
+В ветке `develop` добавлен модуль `machine_learning_lib/compute.py`:
+min-max нормализация и стандартизация признаков, разбиение выборки на
+обучающую и тестовую части, скалярное произведение векторов и скользящее среднее.
