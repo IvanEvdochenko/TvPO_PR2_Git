@@ -45,3 +45,20 @@ def train_test_split(
         raise ValueError("test_size должен быть в диапазоне (0, 1)")
     split_index = int(len(X) * (1 - test_size))
     return list(X[:split_index]), list(X[split_index:]), list(y[:split_index]), list(y[split_index:])
+
+def dot_product(a: Sequence[float], b: Sequence[float]) -> float:
+    """Скалярное произведение двух векторов одинаковой длины."""
+    if len(a) != len(b):
+        raise ValueError("Векторы должны быть одинаковой длины")
+    return sum(x * y for x, y in zip(a, b))
+
+def moving_average(values: Sequence[float], window: int) -> List[float]:
+    """Скользящее среднее по окну window."""
+    if window < 1:
+        raise ValueError("Размер окна должен быть положительным")
+    if window > len(values):
+        return []
+    return [
+        sum(values[index:index + window]) / window
+        for index in range(len(values) - window + 1)
+    ]
