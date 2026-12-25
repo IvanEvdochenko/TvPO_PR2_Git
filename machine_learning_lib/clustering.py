@@ -73,10 +73,3 @@ def kmeans(
             break
 
     return centroids, assignments
-
-def cluster_sizes(assignments: Sequence[int]) -> dict[int, int]:
-    """Возвращает размеры кластеров по списку назначений."""
-    sizes: dict[int, int] = {}
-    for cluster_index in assignments:
-        sizes[cluster_index] = sizes.get(cluster_index, 0) + 1
-    return sizes
